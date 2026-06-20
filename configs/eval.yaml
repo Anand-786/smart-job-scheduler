@@ -1,0 +1,11 @@
+# Evaluation harness config (Stage 5). Inherits cluster/workload/env from default.yaml.
+defaults: default.yaml
+
+eval:
+  held_out_seeds: [1000, 1001, 1002, 1003, 1004, 1005, 1006, 1007, 1008, 1009]  # FROZEN
+  schedulers: [random, fcfs, sjf, packing, backfill, rl]
+  rl_model_path: results/models/ppo_cnn_best.zip
+  metrics: [avg_completion_time, avg_slowdown, p95_slowdown, avg_wait, utilization, makespan]
+  output:
+    csv: results/metrics/comparison.csv
+    plots_dir: results/plots

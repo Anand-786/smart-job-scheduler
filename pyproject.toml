@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "smart-job-scheduler"
+version = "0.1.0"
+description = "RL agent that learns to schedule cluster jobs better than FCFS/SJF (DeepRM/Decima style)."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Anand Singh" }]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"

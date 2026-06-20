@@ -1,0 +1,28 @@
+# Smart Job Scheduler — pinned dependencies (confirmed current as of June 2026)
+# Python 3.12 recommended (best wheel coverage; avoid 3.13/3.14 — transitive wheels lag).
+
+# --- Core RL stack ---
+gymnasium==1.3.*
+stable-baselines3==2.9.*
+sb3-contrib==2.9.*          # MaskablePPO — keep same minor as stable-baselines3
+torch>=2.3                  # any >=2.3 works with the NumPy-2 path in SB3 v2.4+
+numpy>=1.26
+
+# --- Simulator ---
+simpy==4.1.*               # optional; we lean toward a custom heapq event loop (see CLAUDE.md §4)
+
+# --- Experiment tracking & plotting ---
+wandb==0.27.*
+matplotlib
+tensorboard                # fallback / SB3 tensorboard_log
+
+# --- Config & utilities ---
+pyyaml
+pandas                     # metrics tables / CSV dumps
+
+# --- Stretch goal (DAG + GNN, Decima) — install when starting Stage 6 ---
+# torch-geometric==2.8.*   # match your torch/CUDA build
+# networkx
+
+# --- Dev / testing ---
+pytest

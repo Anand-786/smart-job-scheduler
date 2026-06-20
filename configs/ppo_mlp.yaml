@@ -1,0 +1,30 @@
+# PPO + MLP on a flat state (Stage 3 — prove the pipeline learns). Inherits default.yaml.
+defaults: default.yaml
+
+env:
+  state: flat                # flat vector -> MLP
+
+ppo:
+  algo: ppo
+  policy: MlpPolicy
+  total_timesteps: 500_000
+  learning_rate: 3.0e-4
+  n_steps: 2048
+  batch_size: 64
+  n_epochs: 10
+  gamma: 0.99
+  gae_lambda: 0.95
+  clip_range: 0.2
+  ent_coef: 0.01
+
+policy_kwargs:
+  net_arch:
+    pi: [64, 64]
+    vf: [64, 64]
+
+train:
+  seeds: [0, 1, 2]
+  wandb:
+    enabled: true
+    project: smart-job-scheduler
+    entity: null

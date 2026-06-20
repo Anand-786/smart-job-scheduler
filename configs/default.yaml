@@ -1,0 +1,31 @@
+# Base config — cluster, workload, env. Other configs override/extend this.
+# No magic numbers in code: everything tunable lives here. (See CLAUDE.md §11.)
+
+cluster:
+  resources: [10, 10]        # capacity per resource [cpu, mem]. Multi-resource on purpose (CLAUDE.md §1).
+
+workload:
+  num_jobs: 50               # jobs per episode/workload instance
+  arrival: poisson           # poisson | all_at_start
+  arrival_rate: 0.7          # cluster load knob (jobs/tick); sweep this for load curves
+  duration:                  # job durations (time units)
+    dist: bimodal            # bimodal mix of short/long (DeepRM style)
+    short: [1, 3]
+    long: [10, 20]
+    long_fraction: 0.2
+  demand:                    # per-resource demand ranges
+    cpu: [1, 6]
+    mem: [1, 6]
+  seed: 0                    # workload RNG seed (SEPARATE stream from agent — CLAUDE.md §11)
+
+env:
+  window_size: 10            # M: number of visible waiting jobs (DeepRM)
+  time_horizon: 20           # T: scheduling horizon for the resource-grid image
+  state: grid                # flat | grid  (flat = MLP stage 3; grid = CNN stage 4)
+  reward: slowdown           # slowdown | completion_time
+  reward_scale: auto         # auto = normalize to ~O(1); or a float
+  max_episode_steps: 2000    # truncation cap (terminated != truncated — CLAUDE.md §3)
+
+eval:
+  held_out_seeds: [1000, 1001, 1002, 1003, 1004]   # FROZEN, disjoint from training. Never tune on these.
+  schedulers: [random, fcfs, sjf, packing, backfill, rl]
